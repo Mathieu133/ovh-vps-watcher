@@ -32,7 +32,7 @@ async fn main() -> Result<()> {
         .timeout(HTTP_TIMEOUT)
         .build()?;
 
-    let ovh = OvhClient::new(http.clone(), config.subsidiary.clone());
+    let ovh = OvhClient::new(http.clone(), config.subsidiary.clone(), config.range.clone());
     let discord = DiscordWebhook::new(http, config.webhook_url.clone());
 
     let watched_models = config
@@ -43,6 +43,7 @@ async fn main() -> Result<()> {
         .join("/");
 
     info!(
+        range = %config.range,
         models = %watched_models,
         interval_secs = config.check_interval.as_secs(),
         "watcher started"

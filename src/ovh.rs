@@ -48,15 +48,20 @@ impl Datacenter {
 pub struct OvhClient {
     http: reqwest::Client,
     subsidiary: String,
+    range: String,
 }
 
 impl OvhClient {
-    pub fn new(http: reqwest::Client, subsidiary: String) -> Self {
-        Self { http, subsidiary }
+    pub fn new(http: reqwest::Client, subsidiary: String, range: String) -> Self {
+        Self {
+            http,
+            subsidiary,
+            range,
+        }
     }
 
     pub async fn datacenters(&self, model: u8) -> Result<Vec<Datacenter>> {
-        let plan_code = format!("vps-2025-model{model}");
+        let plan_code = format!("vps-{}-model{model}", self.range);
         let rules = self
             .http
             .get(DATACENTER_RULES_URL)

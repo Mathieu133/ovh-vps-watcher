@@ -5,11 +5,13 @@ use anyhow::{bail, Context, Result};
 const DEFAULT_INTERVAL_SECS: u64 = 60;
 const DEFAULT_MODELS: &str = "2,3,4";
 const DEFAULT_SUBSIDIARY: &str = "FR";
+const DEFAULT_RANGE: &str = "2027";
 
 pub struct Config {
     pub webhook_url: String,
     pub check_interval: Duration,
     pub models: Vec<u8>,
+    pub range: String,
     pub subsidiary: String,
     pub send_startup_message: bool,
 }
@@ -36,6 +38,8 @@ impl Config {
             .collect::<Result<Vec<_>, _>>()
             .context("MODELS must be a comma-separated list of numbers")?;
 
+        let range = env::var("VPS_RANGE").unwrap_or_else(|_| DEFAULT_RANGE.to_owned());
+
         let subsidiary =
             env::var("OVH_SUBSIDIARY").unwrap_or_else(|_| DEFAULT_SUBSIDIARY.to_owned());
 
@@ -47,6 +51,7 @@ impl Config {
             webhook_url,
             check_interval: Duration::from_secs(interval_secs),
             models,
+            range,
             subsidiary,
             send_startup_message,
         })

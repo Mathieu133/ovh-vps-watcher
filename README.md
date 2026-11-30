@@ -10,7 +10,8 @@ Set these environment variables:
 |---|---|---|
 | `DISCORD_WEBHOOK_URL` | - (required) | Discord webhook that receives the alerts |
 | `CHECK_INTERVAL_SECONDS` | `60` | Seconds between checks |
-| `MODELS` | `2,3,4` | VPS models to watch (`1` to `6`) |
+| `MODELS` | `2,3,4` | VPS models to watch (`1` to `4` in the 2027 range) |
+| `VPS_RANGE` | `2027` | OVH VPS range, used in the plan code `vps-<range>-model<n>`. When OVH releases a new range, the old one stays out of stock everywhere and nothing is ever detected, so update this value |
 | `OVH_SUBSIDIARY` | `FR` | OVH subsidiary used for the API call |
 | `SEND_STARTUP_MESSAGE` | `true` | Set to `false` to skip the message sent at startup |
 
