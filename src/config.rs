@@ -13,7 +13,7 @@ pub struct Config {
     pub models: Vec<u8>,
     pub range: String,
     pub subsidiary: String,
-    pub send_startup_message: bool,
+    pub status_message_id: Option<String>,
 }
 
 impl Config {
@@ -43,9 +43,10 @@ impl Config {
         let subsidiary =
             env::var("OVH_SUBSIDIARY").unwrap_or_else(|_| DEFAULT_SUBSIDIARY.to_owned());
 
-        let send_startup_message = env::var("SEND_STARTUP_MESSAGE")
-            .map(|value| !value.eq_ignore_ascii_case("false"))
-            .unwrap_or(true);
+        let status_message_id = env::var("STATUS_MESSAGE_ID")
+            .ok()
+            .map(|value| value.trim().to_owned())
+            .filter(|value| !value.is_empty());
 
         Ok(Self {
             webhook_url,
@@ -53,7 +54,7 @@ impl Config {
             models,
             range,
             subsidiary,
-            send_startup_message,
+            status_message_id,
         })
     }
 }

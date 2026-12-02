@@ -15,10 +15,6 @@ pub struct Datacenter {
     pub datacenter: String,
     pub code: String,
     pub status: String,
-    #[serde(default)]
-    pub linux_status: String,
-    #[serde(default)]
-    pub windows_status: String,
 }
 
 impl Datacenter {

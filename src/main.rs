@@ -6,7 +6,7 @@ mod watcher;
 use std::time::Duration;
 
 use anyhow::Result;
-use tracing::{info, warn};
+use tracing::info;
 use tracing_subscriber::EnvFilter;
 
 use crate::{config::Config, discord::DiscordWebhook, ovh::OvhClient, watcher::Watcher};
@@ -33,7 +33,7 @@ async fn main() -> Result<()> {
         .build()?;
 
     let ovh = OvhClient::new(http.clone(), config.subsidiary.clone(), config.range.clone());
-    let discord = DiscordWebhook::new(http, config.webhook_url.clone());
+    let discord = DiscordWebhook::new(http, &config.webhook_url)?;
 
     let watched_models = config
         .models
@@ -49,14 +49,7 @@ async fn main() -> Result<()> {
         "watcher started"
     );
 
-    if config.send_startup_message {
-        let message = format!("👀 Surveillance des VPS-{watched_models} OVH (Europe) démarrée.");
-        if let Err(err) = discord.send(&message).await {
-            warn!(error = %err, "failed to send startup message");
-        }
-    }
-
-    let watcher = Watcher::new(ovh, discord, config.models);
+    let watcher = Watcher::new(ovh, discord, config.models, config.status_message_id);
 
     tokio::select! {
         () = watcher.run(config.check_interval) => {}
